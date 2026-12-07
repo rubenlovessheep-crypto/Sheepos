@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Download SheepOS for the M5Stack Cardputer: compiled firmware (.bin) or the Arduino source (.ino).">
+<meta name="theme-color" content="#38a957">
+<title>Download SheepOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f6ee;--ink:#14231b;--muted:#5b6a60;--line:#d5dccb;--green:#38a957;--on:#0b1a11;--lime:#38a957;--surface:#fff;--accent:#38a957;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1712;--ink:#eaf1e4;--muted:#a1b0a4;--line:#26352b;--green:#38a957;--surface:#17221b;--accent:#38a957}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1000px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.05;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(44px,7vw,80px);font-weight:800}
+h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font:800 22px 'Bricolage Grotesque';text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark{width:32px;height:32px;border-radius:10px;background:var(--green);color:var(--on);display:grid;place-items:center;font-size:18px}
+header a.back{font-size:15px;font-weight:500;color:var(--muted);text-decoration:none}
+header a.back:hover{color:var(--ink)}
+.top{padding:64px 0 40px}
+.top p{color:var(--muted);font-size:19px;max-width:32em;margin-top:20px}
+.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:56px}
+.file{background:var(--green);color:var(--on);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.file.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.file p{opacity:.85;font-size:15.5px;flex:1}
+.fname{font:500 13px 'DM Mono',monospace;opacity:.7}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;background:var(--green);color:var(--on);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.file:not(.alt) .btn{background:var(--on);color:#fff}
+.how{border-top:1px solid var(--line);padding:44px 0 64px}
+.how h2{font:700 32px 'Bricolage Grotesque';letter-spacing:-.03em;margin-bottom:18px}
+ol{margin:0;padding-left:22px;color:var(--muted);display:grid;gap:10px;max-width:42em}
+ol b{color:var(--ink);font-weight:600}
+code{font:400 .88em 'DM Mono',monospace;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:5px}
+.fine{margin-top:20px;font-size:14px;color:var(--muted);max-width:42em}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+@media(max-width:760px){.dl{grid-template-columns:1fr}.top{padding:40px 0 28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span>SheepOS</a>
+ <a class="back" href="./">Back to home</a>
+</div></header>
+
+<main class="wrap">
+ <div class="top">
+  <h1>Download SheepOS.</h1>
+  <p>Pick the compiled firmware to install on your Cardputer, or the Arduino sketch to build and change it yourself.</p>
+ </div>
+
+ <div class="dl">
+  <div class="file"><h3>Compiled firmware</h3><p>The ready-to-install image. Install it through M5Launcher using a microSD card.</p><span class="fname">sheepos_4.ino.bin</span><a class="btn" href="https://github.com/rubenlovessheep-crypto/Sheepos/releases/download/main/sheepos_4.ino.bin">Download .bin</a></div>
+  <div class="file alt"><h3>Arduino source</h3><p>The editable sketch. Open it in Arduino IDE to read, build or customise SheepOS.</p><span class="fname">sheepos_4.ino</span><a class="btn" href="https://github.com/rubenlovessheep-crypto/Sheepos/releases/download/main/sheepos_4.ino">Download .ino</a></div>
+ </div>
+
+ <section class="how">
+  <h2>Installing the .bin</h2>
+  <ol>
+   <li><b>Install <a href="https://github.com/bmorcelli/Launcher">M5Launcher</a></b> on your Cardputer, following its instructions for your device model.</li>
+   <li><b>Copy the <code>.bin</code> file</b> to a FAT32 microSD card and insert it into the Cardputer.</li>
+   <li><b>Open M5Launcher's SD menu,</b> select the SheepOS file and install.</li>
+  </ol>
+  <p class="fine">Building from source? Open the <code>.ino</code> in Arduino IDE with the M5Stack Cardputer board and the M5Cardputer library. Full notes are on the <a href="./#start">home page</a>.</p>
+ </section>
+</main>
+
+<footer><div class="wrap">© SheepOS. Both files are hosted on the SheepOS GitHub release. Cardputer-Adv is M5Stack hardware.</div></footer>
+</body>
+</html>

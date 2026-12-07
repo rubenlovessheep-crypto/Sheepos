@@ -1,1 +1,182 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f4ed"><title>SheepOS — a pocket-sized world</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><header class="nav"><a class="brand" href="index.html"><span class="brand-mark">✳</span> SheepOS</a><nav class="navlinks"><a class="on" href="index.html">Home</a><a class="" href="system.html">The OS</a><a class="" href="games.html">Games &amp; tools</a><a class="" href="setup.html">Get started</a><a class="" href="downloads.html">Downloads</a></nav></header><main><section class="hero"><div><div class="eyebrow"><i class="dot"></i> MADE FOR THE CARDPUTER</div><h1>A little more<br>life in your <em>pocket.</em></h1><p class="lead">SheepOS turns the M5Stack Cardputer into a tiny, cheerful computer packed with games, everyday tools, and a sheep or two.</p><div class="actions"><a class="primary" href="system.html">Explore SheepOS →</a><a class="textlink" href="setup.html">How to try it ↗</a></div><div class="tiny">A SMALL PROJECT WITH A LOT OF WOOL.</div></div><div class="photo"><img src="https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1178/Cardputer-Adv_01.webp" alt="M5Stack Cardputer-Adv pocket computer"><span class="photo-label">M5STACK CARDPUTER-ADV · DEVICE PHOTO</span></div></section><section class="section"><div class="section-head"><div><div class="kicker">THE GOOD STUFF</div><h2>Small screen. Big ideas.</h2></div><p>All the useful little things you want close by, plus the fun ones you didn’t know you needed.</p></div><div class="cards"><article class="card"><div class="icon">🕹️</div><h3>Play a little</h3><p>Classic arcade games and SheepOS originals for a quick break.</p></article><article class="card"><div class="icon">🧰</div><h3>Handy by nature</h3><p>Notes, timers, calendar, weather, audio tools, and more.</p></article><article class="card"><div class="icon">🐑</div><h3>Make it yours</h3><p>Give your sheep a look, choose a home screen, and tune the device to you.</p></article></div><div class="feature"><div class="feature-copy"><div class="kicker">A COMPUTER WITH CHARACTER</div><h2>Your Cardputer, with a little more personality.</h2><p>SheepOS is a custom Arduino project for the M5Stack Cardputer family. It brings a flock of playful features to a tiny device you can carry around.</p><a class="textlink" href="system.html">Get to know the OS →</a></div><div class="feature-photo"><img src="https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1178/Cardputer-Adv_02.webp" alt="Cardputer-Adv shown from another angle"></div></div><p class="credit">Cardputer photos: <a href="https://docs.m5stack.com/en/core/Cardputer-Adv">M5Stack product documentation</a>.</p></section></main><footer class="foot"><span>© SheepOS · MADE WITH CURIOSITY</span><span>A LITTLE OS FOR A LITTLE COMPUTER 🐑</span></footer></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SheepOS is custom firmware for the M5Stack Cardputer: games, everyday tools and connected extras behind one compact home screen.">
+<meta name="theme-color" content="#38a957">
+<title>SheepOS – a tiny OS for the M5Stack Cardputer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f6ee;--ink:#14231b;--muted:#5b6a60;--line:#d5dccb;--green:#38a957;--on:#0b1a11;--lime:#38a957;--surface:#fff;--accent:#38a957;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1712;--ink:#eaf1e4;--muted:#a1b0a4;--line:#26352b;--green:#38a957;--lime:#38a957;--surface:#17221b;--accent:#38a957}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.02;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(46px,7vw,88px);font-weight:800}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:700}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.lead{font-size:19px;color:var(--muted);max-width:34em}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{font:800 22px 'Bricolage Grotesque';text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.mark{width:32px;height:32px;border-radius:10px;background:var(--green);color:var(--on);display:grid;place-items:center;font-size:18px}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav a{padding:8px 13px;border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;color:var(--muted);white-space:nowrap}
+nav a:hover{color:var(--ink);background:var(--surface)}
+nav a.cta{background:var(--green);color:var(--on);font-weight:600}
+nav a.cta:hover{filter:brightness(1.1)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:72px 0 88px}
+.hero h1{margin-bottom:24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--green);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.file:not(.alt) .btn{background:var(--on);color:#fff}
+.btn.main{background:var(--green);color:var(--on)}
+.hint{margin-top:22px;font:400 13px/1.5 'DM Mono',monospace;color:var(--muted)}
+kbd{font:500 12px 'DM Mono',monospace;background:var(--surface);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px}
+
+.hero img{width:100%;border-radius:22px;display:block;background:var(--surface)}
+
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.head p{color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(2,1fr);column-gap:56px}
+.cat{display:grid;grid-template-columns:48px 1fr;gap:4px 18px;padding:28px 0;border-top:1px solid var(--line)}
+.cat .ico{font-size:30px;grid-row:span 2}
+.cat p{color:var(--muted);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font:400 12.5px 'DM Mono',monospace;padding:3px 9px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+.note{margin-top:28px;font-size:14px;color:var(--muted)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split img{width:100%;border-radius:20px;display:block;background:var(--surface)}
+.split p+p{margin-top:14px}
+.split p{color:var(--muted)}
+.split h2{margin-bottom:20px}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 24px;margin-top:28px}
+.specs strong{display:block;font:700 24px 'Bricolage Grotesque';color:var(--ink)}
+.specs span{font-size:14px;color:var(--muted)}
+.ctrl{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,auto);gap:10px 18px;justify-content:start;color:var(--muted);font-size:15px}
+code{font:400 .88em 'DM Mono',monospace;background:var(--surface);border:1px solid var(--line);padding:1px 6px;border-radius:5px}
+
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:0}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:20px;padding:26px 0;border-top:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font:800 44px/1 'Bricolage Grotesque';color:var(--accent)}
+ol.steps p{color:var(--muted);max-width:40em;margin-top:6px}
+.sub{margin:44px 0 0;padding:26px 28px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.sub p{color:var(--muted);margin-top:8px;font-size:15.5px}
+
+.dl{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.file{background:var(--green);color:var(--on);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.file.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.file p{opacity:.85;font-size:15.5px;flex:1}
+.file .btn{border-color:currentColor;background:var(--green);color:var(--on);border:0}
+.file .fname{font:500 13px 'DM Mono',monospace;opacity:.7}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:underline}
+
+@media(max-width:860px){
+ .hero,.split,.head,.dl,.cats{grid-template-columns:1fr}
+ .hero{padding:44px 0 60px;gap:40px}
+ section{padding:60px 0}
+ .head{gap:14px;margin-bottom:28px}
+ .brand span.t{display:none}
+ ol.steps li{grid-template-columns:44px 1fr;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="brand" href="#top"><span class="mark" aria-hidden="true">✳</span><span class="t">SheepOS</span></a>
+ <nav aria-label="Main"><a href="#inside">What's inside</a><a href="#device">The device</a><a href="#start">Get started</a><a class="cta" href="download">Download</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+ <div class="hero">
+  <div>
+   <h1>A tiny OS with a flock of features.</h1>
+   <p class="lead">SheepOS is custom firmware for the M5Stack Cardputer and Cardputer-Adv. Games, everyday tools and a sheep or two, all behind one compact home screen.</p>
+   <div class="btns"><a class="btn main" href="download">Download SheepOS</a><a class="btn" href="#start">How to install it</a></div>
+  </div>
+  <img src="https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1178/Cardputer-Adv_01.webp" alt="M5Stack Cardputer-Adv pocket computer">
+ </div>
+</div>
+
+<section id="inside"><div class="wrap">
+ <div class="head"><h2>Play a little. Get things done a little.</h2><p>Everything listed here comes from the SheepOS sketch.</p></div>
+ <div class="cats" id="cats"></div>
+ <p class="note">Some network and hardware features need Wi-Fi, a working connection, or optional libraries to be enabled at build time.</p>
+</div></section>
+
+<section id="device"><div class="wrap split">
+ <div>
+  <h2>Built around the Cardputer.</h2>
+  <p>SheepOS uses the M5Cardputer library and the device's display, keyboard, speaker and microSD card. Apps open from the home screen, with settings to adjust the experience.</p>
+  <p>All SheepOS files, including notes, game data and settings, live in one <code>/sheepos</code> folder on the SD card.</p>
+  <div class="specs">
+   <div><strong>56 keys</strong><span>keyboard</span></div>
+   <div><strong>240 × 135</strong><span>1.14-inch colour display</span></div>
+   <div><strong>ESP32-S3</strong><span>Stamp-S3A core</span></div>
+   <div><strong>microSD</strong><span>all project data</span></div>
+  </div>
+  <ul class="ctrl"><li><kbd>;</kbd> up</li><li><kbd>.</kbd> down</li><li><kbd>,</kbd> left</li><li><kbd>/</kbd> right</li><li><kbd>Enter</kbd> select</li><li><kbd>`</kbd> back</li></ul>
+ </div>
+ <img src="https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1178/Cardputer-Adv_03.webp" alt="M5Stack Cardputer-Adv product photo" loading="lazy">
+</div></section>
+
+<section id="start"><div class="wrap">
+ <div class="head"><h2>Get SheepOS on your Cardputer.</h2><p>The quickest route is the prebuilt firmware through M5Launcher. Prefer to tinker? Build the sketch yourself below.</p></div>
+ <ol class="steps">
+  <li><div><h3>Install M5Launcher</h3><p>Put <a href="https://github.com/bmorcelli/Launcher">M5Launcher</a> on your Cardputer first, following its instructions for your exact device model.</p></div></li>
+  <li><div><h3>Copy the firmware to a microSD card</h3><p>Download the <code>.bin</code> file below and copy it to a FAT32 microSD card, then insert the card into the Cardputer.</p></div></li>
+  <li><div><h3>Choose it from the SD menu</h3><p>In M5Launcher, open the SD menu, select the SheepOS file and install. Weather and other network features need Wi-Fi set up on the device.</p></div></li>
+ </ol>
+ <div class="sub"><h3>Building from source instead</h3><p>Open the <code>.ino</code> sketch in Arduino IDE with the M5Stack Cardputer board and the M5Cardputer library (plus its dependencies). Optional features such as IR, Wi-Fi and audio can be switched off with the matching <code>ENABLE_…</code> setting if a library causes a compile error. Then connect over USB, compile and upload. Check the project's current instructions before flashing.</p></div>
+</div></section>
+
+<section id="download"><div class="wrap">
+ <div class="head"><h2>Choose a file.</h2><p>Both files are hosted on the SheepOS GitHub release.</p></div>
+ <div class="dl">
+  <div class="file"><h3>Compiled firmware</h3><p>The ready-to-install image. Install it through M5Launcher using a microSD card.</p><span class="fname">sheepos_4.ino.bin</span><a class="btn" href="https://github.com/rubenlovessheep-crypto/Sheepos/releases/download/main/sheepos_4.ino.bin">Download .bin</a></div>
+  <div class="file alt"><h3>Arduino source</h3><p>The editable sketch. Open it in Arduino IDE to read, build or customise SheepOS.</p><span class="fname">sheepos_4.ino</span><a class="btn" href="https://github.com/rubenlovessheep-crypto/Sheepos/releases/download/main/sheepos_4.ino">Download .ino</a></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <span>© SheepOS. A little OS for a little computer 🐑</span>
+ <span>Cardputer-Adv is M5Stack hardware; photos and specs from the <a href="https://docs.m5stack.com/en/core/Cardputer-Adv">M5Stack docs</a>. SheepOS is a separate community project.</span>
+</div></footer>
+
+<script>
+const CATS=[
+ {i:'🕹️',n:'Arcade',d:'Classic games for a quick break.',a:['Snake','Pong','Breakout','Tetris','2048','Minesweeper','Wordle','Simon','Sokoban','Sudoku','Memory','Mastermind','Invaders','Tic-Tac-Toe','Connect Four','Reversi']},
+ {i:'🐑',n:'Sheep-made',d:'Original SheepOS game ideas.',a:['Sheep Runner','Wool Farm','Magic Sheep','Branching adventure']},
+ {i:'🗒️',n:'Everyday',d:'Small helpers you want close by.',a:['Notepad','To-do list','Journal','Countdowns','Interval timer','Pomodoro','Bill split','World clock']},
+ {i:'🔧',n:'Tools',d:'Curious utilities and experiments.',a:['Flashcards','Morse code','Decision wheel','Drawing pad','Unit converter','QR display','Battery view','Achievements']},
+ {i:'🌦️',n:'Connected',d:'Features that use Wi-Fi or a network.',a:['Weather','Wi-Fi scan','News','Train departures','Web server','Device chat']},
+ {i:'🎵',n:'Sound',d:'Audio and signals using the hardware.',a:['Music','Recorder','Sound meter','Sleep sounds','IR remote','Audio controls']}
+];
+// catalog
+document.getElementById('cats').innerHTML=CATS.map(c=>`<div class="cat"><span class="ico" aria-hidden="true">${c.i}</span><h3>${c.n}</h3><div><p>${c.d}</p><div class="chips">${c.a.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
+
+</script>
+</body>
+</html>
